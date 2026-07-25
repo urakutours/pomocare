@@ -1,0 +1,72 @@
+# ============================================================
+# 共有 gitleaks 設定（canonical / 正本）
+# 正本 = .claude/templates/security/gitleaks.toml
+#
+# 目的:
+#   - 検出ルールの drift をなくし、全 repo で「秘密検知」の下限を均一化する。
+#   - gitleaks 内蔵ルールの検出漏れ（Neon 接続文字列 / R2 hex キー）を全 repo で必ず塞ぐ。
+#     ← 実状: これらのカスタムルールは cored にしか入っておらず、実際に Neon を扱う
+#        u-balloon 等に無かった（2026-07-25 監査で判明）。本正本で全 repo へ均一配布する。
+#
+# 配布:
+#   - 各 repo の .gitleaks.toml は「この正本の全文コピー」を基底とし、
+#     末尾の [repo 固有 allowlist] ゾーンにだけ repo 固有のパスを追記する。
+#   - 正本を更新したら sync-gitleaks-config.sh（後述）で全 repo に再配布する。
+#   - 不変条件: 全 repo の .gitleaks.toml に neon-postgres-connection-string /
+#     cloudflare-r2-hex-credential の 2 ルールが存在すること（CI/監査で機械照合）。
+# ============================================================
+
+# gitleaks 内蔵の 100+ パターンを継承
+[extend]
+useDefault = true
+
+# === カスタム検出ルール（全 repo 共通・必須。内蔵ルールの検出漏れ補完）===
+# 出典: cored/salesflow-cored の実運用ルール（① 判断 2026-07-24）。
+# u-balloon 2026-06-29 インシデントで内蔵ルールが見逃した実パターン。
+
+[[rules]]
+id = "neon-postgres-connection-string"
+description = "Neon Postgres connection string with embedded password (npg_ prefix)"
+regex = '''postgres(?:ql)?://[A-Za-z0-9_.-]+:npg_[A-Za-z0-9]{20,}@[A-Za-z0-9.-]*neon\.tech'''
+tags = ["neon", "database", "credential"]
+
+[[rules]]
+id = "cloudflare-r2-hex-credential"
+description = "Cloudflare R2 access key / secret (32 or 64 hex chars) near an R2-related identifier"
+regex = '''(?i)(r2[_-]?(access[_-]?key([_-]?id)?|secret[_-]?access[_-]?key)|cloudflare[_-]?r2[_-]?(key|secret))\s*[=:]\s*["']?[a-f0-9]{32,64}["']?'''
+tags = ["cloudflare", "r2", "credential"]
+
+# === 普遍 allowlist（全 repo 共通で安全なもののみ）===
+# repo 固有の許可パスは末尾ゾーンに追記する。ここは触らない。
+[allowlist]
+description = "共通 allowlist: dotenvx 暗号文 / dotenvx 公開鍵 / ビルド生成物 / env テンプレ"
+
+# dotenvx の暗号文（encrypted: prefix）は秘密の生値ではない
+regexes = [
+  '''encrypted:[A-Za-z0-9+/=]{20,}''',
+]
+
+# DOTENV_PUBLIC_KEY_* は公開鍵（commit 安全）
+stopwords = [
+  "DOTENV_PUBLIC_KEY",
+]
+
+# 全 repo 共通で安全なパス + repo 固有の追記
+paths = [
+  '''(.*\/)?\.env\.example$''',
+  '''(.*\/)?\.env\.keys\.example$''',
+  '''node_modules/''',
+  '''\.next/''',
+  '''dist/''',
+  '''coverage/''',
+
+  # ---- [repo 固有 allowlist] ここから下を各 repo で追記する ----
+  # dotenvx で暗号化済み かつ tracked な env ファイルをパス許可する場合はここに足す。
+  # 例（relatista）:
+  #   '''(.*\/)?\.env\.development$''',
+  #   '''(.*\/)?\.env\.test$''',
+  # 例（u-balloon）:
+  #   '''media/''',
+  # 注意: 平文 env / 鍵ファイルを allowlist しないこと（暗号化済み or gitignore が前提）。
+  # ---- [repo 固有 allowlist] ここまで ----
+]

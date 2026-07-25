@@ -1,0 +1,49 @@
+#!/usr/bin/env sh
+# ============================================================
+# 共有 pre-commit gitleaks フック（正本 = .claude/templates/security/pre-commit-gitleaks.sh）
+#
+# 方針: fail-closed。gitleaks が見つからなければ commit を止める（黙ってスキップしない）。
+#   ← 旧 meishiki-note hook は未インストール時 `exit 0` で黙って通していた（fail-open）。
+#      「push 済 = 漏洩」ドクトリン下では、ローカル pre-commit が commit 前に止める唯一の層。
+#      その層が黙って無効化される状態は残余リスク #5 そのものなので fail-closed に倒す。
+#
+# 各 repo への導入:
+#   - husky 系 repo: .husky/pre-commit から `sh "$(git rev-parse --show-toplevel)/.githooks/pre-commit-gitleaks.sh"` を呼ぶ、
+#     または本ファイルの内容を .husky/pre-commit にコピーする。
+#   - .githooks 系 repo: .githooks/pre-commit から同様に呼ぶ／コピーする。
+#   - どちらの機構でも「同一の本体 + 同一の .gitleaks.toml（正本コピー）」を参照させる。
+# ============================================================
+
+GITLEAKS_CMD=""
+if command -v gitleaks >/dev/null 2>&1; then
+  GITLEAKS_CMD="gitleaks"
+elif [ -n "$LOCALAPPDATA" ] && [ -x "$LOCALAPPDATA/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe/gitleaks.exe" ]; then
+  GITLEAKS_CMD="$LOCALAPPDATA/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe/gitleaks.exe"
+fi
+
+if [ -z "$GITLEAKS_CMD" ]; then
+  echo ""
+  echo "❌ pre-commit: gitleaks が見つかりません。commit を中止します（fail-closed）。"
+  echo "   gitleaks はローカルで秘密を commit 前に止める唯一の層です。必ずインストールしてください:"
+  echo "     Windows : winget install Gitleaks.Gitleaks"
+  echo "     macOS   : brew install gitleaks"
+  echo "     Linux   : https://github.com/gitleaks/gitleaks/releases"
+  echo "   インストール後、新しいターミナルで再試行してください。"
+  echo ""
+  exit 1
+fi
+
+# staged 差分のみをスキャン（全履歴スキャンは既知の過去痕跡で恒久 red になるため差分限定）
+"$GITLEAKS_CMD" protect --staged --redact -v --no-banner
+status=$?
+
+if [ "$status" -ne 0 ]; then
+  echo ""
+  echo "❌ pre-commit: gitleaks が秘密情報を検出しました。commit を中止します。"
+  echo "   対処:"
+  echo "   1. 平文 .env 系を staged したなら: git restore --staged <file> で unstage"
+  echo "   2. 暗号化前提の値なら: dotenvx で暗号化してから commit（平文を tracked にしない）"
+  echo "   3. 偽陽性なら: .gitleaks.toml の [repo 固有 allowlist] ゾーンで除外"
+  echo ""
+  exit 1
+fi

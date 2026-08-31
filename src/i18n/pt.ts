@@ -76,6 +76,8 @@ export const pt: Translations = {
   settingsTabLabels: 'Etiquetas',
   settingsTabPresets: 'Predefinições',
   installApp: 'Instalar como app',
+  getAndroidApp: 'Baixe no Google Play',
+  getAndroidAppReason: 'Os alarmes tocam mesmo com a tela desligada',
   days: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
   months: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
   defaultCustomMessage: 'Escreva sua própria mensagem aqui',

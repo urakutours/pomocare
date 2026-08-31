@@ -76,6 +76,8 @@ export const es: Translations = {
   settingsTabLabels: 'Etiquetas',
   settingsTabPresets: 'Preajustes',
   installApp: 'Instalar como app',
+  getAndroidApp: 'Consíguelo en Google Play',
+  getAndroidAppReason: 'Las alarmas suenan incluso con la pantalla apagada',
   days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
   months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
   defaultCustomMessage: 'Escribe tu propio mensaje aquí',

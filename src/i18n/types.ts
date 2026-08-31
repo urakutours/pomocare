@@ -124,6 +124,8 @@ export interface Translations {
 
   // Install banner
   installApp: string;
+  getAndroidApp: string;
+  getAndroidAppReason: string;
 
   // Days of week (Mon-Sun)
   days: readonly [string, string, string, string, string, string, string];

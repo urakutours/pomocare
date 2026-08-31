@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '@/contexts/I18nContext';
 import { analytics } from '@/services/analytics/AnalyticsService';
 
-const CONSENT_KEY = 'pomocare-cookie-consent';
+export const CONSENT_KEY = 'pomocare-cookie-consent';
 
 /**
  * Cookie 同意バナー。

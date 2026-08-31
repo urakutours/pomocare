@@ -76,6 +76,8 @@ export const ja: Translations = {
   settingsTabLabels: 'ラベル',
   settingsTabPresets: 'プリセット',
   installApp: 'アプリとしてインストール',
+  getAndroidApp: 'Google Play でアプリ版を入手',
+  getAndroidAppReason: '画面オフでもアラームが鳴ります',
   days: ['月', '火', '水', '木', '金', '土', '日'],
   months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
   defaultCustomMessage: '自分へのメッセージを入れてください',

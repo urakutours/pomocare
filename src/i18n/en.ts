@@ -76,6 +76,8 @@ export const en: Translations = {
   settingsTabLabels: 'Labels',
   settingsTabPresets: 'Presets',
   installApp: 'Install as App',
+  getAndroidApp: 'Get it on Google Play',
+  getAndroidAppReason: 'Alarms ring even when the screen is off',
   days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   defaultCustomMessage: 'Enter your own message here',

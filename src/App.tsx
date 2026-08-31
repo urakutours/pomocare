@@ -24,6 +24,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { Header } from '@/components/layout/Header';
 import { InstallBanner } from '@/components/layout/InstallBanner';
+import { maybeRequestReview } from '@/utils/appReview';
 import { TimerDisplay } from '@/components/timer/TimerDisplay';
 import { TimerControls } from '@/components/timer/TimerControls';
 import { FocusMode } from '@/components/timer/FocusMode';
@@ -403,6 +404,8 @@ function PomodoroApp({ storage, settings, updateSettings, patchSettings, refresh
       addSession(session);
       // Clear note after session completes
       setActiveNote('');
+      // 一定回数こなしたユーザーにだけ Play のレビュー導線を出す（ネイティブのみ・1 度きり）
+      void maybeRequestReview();
     },
     [addSession],
   );

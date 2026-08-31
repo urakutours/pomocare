@@ -76,6 +76,8 @@ export const it: Translations = {
   settingsTabLabels: 'Etichette',
   settingsTabPresets: 'Predefiniti',
   installApp: "Installa l'app",
+  getAndroidApp: 'Scarica su Google Play',
+  getAndroidAppReason: 'Le sveglie suonano anche a schermo spento',
   days: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
   months: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
   defaultCustomMessage: 'Inserisci qui il tuo messaggio personale',

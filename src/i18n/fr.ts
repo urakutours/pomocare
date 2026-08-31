@@ -76,6 +76,8 @@ export const fr: Translations = {
   settingsTabLabels: 'Étiquettes',
   settingsTabPresets: 'Préréglages',
   installApp: "Installer l'application",
+  getAndroidApp: 'Disponible sur Google Play',
+  getAndroidAppReason: 'Les alarmes sonnent même écran éteint',
   days: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
   months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
   defaultCustomMessage: 'Écrivez votre propre message ici',

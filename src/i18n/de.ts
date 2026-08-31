@@ -76,6 +76,8 @@ export const de: Translations = {
   settingsTabLabels: 'Labels',
   settingsTabPresets: 'Voreinstellungen',
   installApp: 'Als App installieren',
+  getAndroidApp: 'Bei Google Play herunterladen',
+  getAndroidAppReason: 'Alarme klingeln auch bei ausgeschaltetem Bildschirm',
   days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
   months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
   defaultCustomMessage: 'Geben Sie hier Ihre eigene Nachricht ein',

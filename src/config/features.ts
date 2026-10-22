@@ -5,6 +5,9 @@ import { isNative } from '@/utils/platform';
  * 広告 kill-switch。
  * - false（現在）: 広告を一切表示しない。AdMob SDK も初期化しない。
  * - true（収益化時）: 以下の作業を合わせて行うこと:
+ *   0. 先に広告事業者側を復旧する（2026-10 に AdMob アカウントは無効化、Amazon アソシエイト
+ *      pomocare-20/-21/-22 は閉鎖済み。AdMob は再有効化、Amazon は再申請して新 ID を
+ *      affiliates.ts に設定。未設定の地域は Pro 誘導にフォールバックする）
  *   1. AdBanner.tsx の ADMOB_BANNER_ID を本番 ID（ca-app-pub-5675101743750825/4761723348）へ差替
  *   2. AdBanner.tsx の isTesting: false に変更
  *   3. main.tsx の initializeForTesting: false（または削除）に変更

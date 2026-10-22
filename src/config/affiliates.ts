@@ -62,11 +62,11 @@ export const LOCALE_TO_REGION: Record<Language, AffiliateRegion> = {
 // 地域別の設定 — トラッキングID は登録完了後に差し込む
 // ---------------------------------------------------------------------------
 
-/** 日本 — 登録済み ✅ */
+/** 日本 — pomocare-22 は 2026-10-15 に閉鎖（180 日で適格売上 3 件に届かず）。再申請して新 ID を得るまで null */
 const JP: AffiliateConfig = {
   region: 'jp',
   host: 'amazon.co.jp',
-  trackingId: 'pomocare-22',
+  trackingId: null,
   products: [
     {
       id: 'jp-deep-work',
@@ -119,11 +119,11 @@ const JP: AffiliateConfig = {
   ],
 };
 
-/** 米国 */
+/** 米国 — pomocare-20 は 2026-10-20 に閉鎖（同上）。再申請するまで null */
 const US: AffiliateConfig = {
   region: 'us',
   host: 'amazon.com',
-  trackingId: 'pomocare-20',
+  trackingId: null,
   products: [
     {
       id: 'us-deep-work',
@@ -168,11 +168,11 @@ const US: AffiliateConfig = {
   ],
 };
 
-/** 英国 */
+/** 英国 — pomocare-21 は 2026-10-15 に閉鎖（同上）。再申請するまで null */
 const UK: AffiliateConfig = {
   region: 'uk',
   host: 'amazon.co.uk',
-  trackingId: 'pomocare-21',
+  trackingId: null,
   products: [
     {
       id: 'uk-deep-work',

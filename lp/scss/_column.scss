@@ -1,0 +1,200 @@
+// =============================================
+// PomoCare LP — コラム（/column/）
+// =============================================
+
+.column-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 120px $space-6 $space-20;
+}
+
+.column-breadcrumb {
+  font-size: $text-sm;
+  color: var(--text-secondary);
+  margin-bottom: $space-8;
+
+  a {
+    color: $color-primary;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.column-title {
+  font-size: clamp(1.625rem, 4.5vw, 2.25rem);
+  font-weight: $font-bold;
+  line-height: $leading-snug;
+  color: var(--text-primary);
+  margin-bottom: $space-4;
+}
+
+.column-date {
+  font-size: $text-sm;
+  color: var(--text-secondary);
+  margin-bottom: $space-10;
+}
+
+// 題と見出しを文節で折り返す（対応していないブラウザでは今までどおり）
+.column-page :is(h1, h2) { word-break: auto-phrase; }
+
+// ----- 本文 -----
+.column-body {
+  color: $color-gray-300;
+  font-size: 1.0625rem;
+  line-height: $leading-relaxed;
+
+  h2 {
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+    line-height: $leading-snug;
+    color: var(--text-primary);
+    margin: 56px 0 $space-4;
+  }
+
+  h3 {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: var(--text-primary);
+    margin: $space-8 0 $space-3;
+  }
+
+  p { margin-bottom: $space-5; }
+
+  ul, ol {
+    padding-left: $space-6;
+    margin-bottom: $space-5;
+  }
+
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  li { margin-bottom: $space-2; }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: $font-semibold;
+  }
+
+  a:not(.btn) {
+    color: $color-primary;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.column-figure {
+  margin: $space-8 0;
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: $radius-lg;
+  }
+
+  figcaption {
+    margin-top: $space-3;
+    font-size: $text-sm;
+    line-height: $leading-normal;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+}
+
+// 縦長のアプリ画面は、本文の幅いっぱいにしない
+.column-figure--phone img { max-width: 300px; }
+
+// アイキャッチ（ページ上部）
+.column-figure--cover { margin: 0 0 $space-8; }
+
+// ----- 図: 3 つの答えと次の長さ -----
+// .column-figure の後ろに置く（svg の height: auto と角丸を打ち消すため）
+.column-axis {
+  padding: $space-4;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  line-height: $leading-snug;
+
+  svg { width: 100%; height: 44px; max-width: none; margin: $space-2 0 0; border-radius: 0; }
+  svg svg { margin: 0; overflow: visible; }
+
+  @media (min-width: $bp-sm) { padding: $space-6 28px; }
+}
+
+.column-axis__head, .column-axis__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.column-axis__head {
+  padding-bottom: $space-3;
+  font-size: $text-xs;
+  color: var(--text-secondary);
+  @media (min-width: $bp-sm) { font-size: $text-sm; }
+}
+
+.column-axis__row {
+  padding: $space-4 0;
+  border-top: 1px solid var(--border-color);
+  &:last-child { padding-bottom: 0; }
+  @media (min-width: $bp-sm) { padding: $space-5 0; }
+}
+
+.column-axis__label {
+  color: var(--text-primary);
+  font-size: $text-base;
+  font-weight: $font-bold;
+  b { font-size: $text-xl; font-weight: $font-bold; }
+  @media (min-width: $bp-sm) { font-size: $text-lg; b { font-size: $text-2xl; } }
+}
+
+// ----- 出典 -----
+.column-sources {
+  margin-top: 56px;
+  padding-top: $space-6;
+  border-top: 1px solid var(--border-color);
+  font-size: $text-sm;
+  color: var(--text-secondary);
+
+  h2 {
+    font-size: $text-base;
+    margin: 0 0 $space-3;
+  }
+
+  li { overflow-wrap: anywhere; }
+}
+
+// ----- 一覧 -----
+.column-list {
+  list-style: none;
+  padding: 0;
+
+  a {
+    display: block;
+    padding: $space-6 0;
+    border-top: 1px solid var(--border-color);
+
+    &:hover h2 { color: $color-primary; }
+  }
+
+  h2 {
+    font-size: $text-xl;
+    font-weight: $font-semibold;
+    line-height: $leading-snug;
+    color: var(--text-primary);
+    margin-bottom: $space-2;
+  }
+
+  p {
+    color: var(--text-secondary);
+    line-height: $leading-normal;
+  }
+}
+
+.column-list .column-list__date {
+  margin-top: $space-2;
+  font-size: $text-sm;
+}

@@ -130,6 +130,7 @@ const translations = {
     footerTokushoho: '特定商取引法に基づく表記',
     footerSupport: 'サポート',
     footerManual: 'マニュアル',
+    footerColumn: 'コラム',
     // Trust badges
     trustInstantStart: '登録なしですぐ使える',
     trustPlatforms: 'Web・Windows・Android対応',
@@ -294,6 +295,7 @@ const translations = {
     footerTokushoho: 'Specified Commercial Transactions',
     footerSupport: 'Support',
     footerManual: 'Manual',
+    footerColumn: 'Column (Japanese)',
     // Trust badges
     trustInstantStart: 'Start instantly, no sign-up',
     trustPlatforms: 'Web, Windows & Android',

@@ -243,6 +243,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // Detect relative path to privacy page
   var privacyPath = (function () {
     var path = window.location.pathname;
+    // コラムは 2 階層下（/column/<slug>/）なので絶対パスで返す
+    if (path.indexOf('/column/') !== -1) return '/privacy/';
     // If we're in a subdir (e.g. /terms/, /support/), use ../privacy/
     if (/\/[^/]+\/[^/]*$/.test(path) && !/\/(index\.html)?$/.test(path.replace(/\/[^/]+\/[^/]*$/, ''))) {
       return '../privacy/';
